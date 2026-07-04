@@ -1,0 +1,12 @@
+{
+  "name": "loan-lens",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Beka (https://github.com/thisisbeka)",
+  "description": "График выплат по кредиту и сравнение сценариев с досрочным погашением."
+}

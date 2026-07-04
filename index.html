@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan Lens · График платежей</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="loan.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <strong><svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="10" fill="#13485d"/><path d="M7 10h6v6h5v6h7" fill="none" stroke="#91f1cb" stroke-width="3"/>
+  </svg>Loan Lens</strong>
+  <button id="demo">Вернуть пример</button>
+</header>
+<main>
+  <aside>
+    <h1>Условия кредита</h1>
+    <form>
+      <label>Сумма, ₽<input id="principal" inputmode="decimal" value="1500000" required maxlength="12"></label>
+      <div class="line">
+        <label>Ставка, % в год<input id="rate" inputmode="decimal" value="12" required maxlength="5"></label>
+        <label>Срок, мес.<input id="months" type="number" min="1" max="480" required value="60"></label>
+      </div>
+      <h2>Досрочное погашение</h2>
+      <label>Сверх платежа каждый месяц, ₽<input id="extra" inputmode="decimal" value="5000" maxlength="12"></label>
+      <label>Разовый взнос, ₽<input id="lump" inputmode="decimal" value="100000" maxlength="12"></label>
+      <label>Месяц разового взноса<input id="at" type="number" value="12" min="1"></label>
+      <button type="button" id="zero">Убрать досрочные взносы</button>
+    </form>
+    <p id="error" role="alert"></p>
+    <p>Взносы сокращают срок. Базовый платёж сохраняется до закрытия долга.</p>
+  </aside>
+  <div id="result">
+    <section class="hero" aria-live="polite">
+      <div>
+        <span>Базовый платёж в месяц</span>
+        <b id="regular"></b>
+      </div>
+      <div>
+        <span>Экономия на процентах</span>
+        <b id="saving"></b>
+      </div>
+      <div class="period">
+        <span id="duration"></span>
+        <span id="early"></span>
+      </div>
+    </section>
+    <section class="curve">
+      <div class="line"><h2>Остаток долга</h2><div class="legend"><span>Базовый</span><span>С взносами</span></div></div>
+      <svg id="chart" role="img" aria-label="Остаток долга в двух сценариях" viewBox="0 0 600 145" preserveAspectRatio="none">
+        <path class="guides" d="M0 3H600M0 72H600M0 142H600"/>
+        <path id="standard"/><path id="actual"/>
+      </svg>
+      <div class="axis"><span>Старт</span><span id="middle"></span><span id="end"></span></div>
+      <div class="stats">
+        <div>Всего к выплате<b id="total"></b></div>
+        <div>Из них проценты<b id="interest"></b></div>
+        <div>Внесено досрочно<b id="added"></b></div>
+      </div>
+      <p id="note"></p>
+    </section>
+  </div>
+</main>
+<section id="schedule">
+  <div class="line">
+    <h2>График платежей</h2>
+    <div class="line">
+      <select id="group" aria-label="Группировка">
+        <option value="year">По годам</option><option value="month">По месяцам</option>
+      </select>
+      <button id="download">CSV по месяцам ↓</button>
+    </div>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th id="period"></th><th>Платёж</th><th>Основной долг</th><th>Проценты</th><th>Досрочно</th><th>Остаток</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p>Суммы в рублях. Досрочная часть уже включена в платёж и в погашение основного долга.</p>
+</section>
+<footer>Оценка для фиксированной ставки и равных месячных интервалов. Страхование, комиссии и фактические даты платежей не учитываются.</footer>
+</body>
+</html>
